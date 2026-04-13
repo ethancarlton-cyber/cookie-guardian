@@ -295,6 +295,121 @@
             .hero { padding: 40px 0; }
         }
     </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Cookie Guardian",
+        "applicationCategory": "BrowserExtension",
+        "operatingSystem": "Chrome, Edge, Brave, Opera, Vivaldi",
+        "description": "Automatically delete cookies when you close browser tabs. A modern Manifest V3 privacy extension and Cookie AutoDelete replacement. Whitelist sites you trust, view deletion logs, and track daily statistics.",
+        "url": "https://curlyethan.github.io/cookie-guardian/",
+        "downloadUrl": "https://chromewebstore.google.com/detail/cookie-guardian-auto-dele/gnoaanpbfnjakaddkecnnamnfkebhgle",
+        "offers": [
+            {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD",
+                "description": "Free tier with up to 10 whitelist slots (15 with review bonus)"
+            },
+            {
+                "@type": "Offer",
+                "price": "3.49",
+                "priceCurrency": "USD",
+                "description": "One-time payment for premium features including unlimited whitelist slots, localStorage cleanup, IndexedDB cleanup, and cache cleanup"
+            }
+        ],
+        "featureList": [
+            "Auto-delete cookies on tab close",
+            "Whitelist protection for trusted sites",
+            "Deletion log with timestamps",
+            "Daily statistics and visual charts",
+            "Right-click context menu whitelist",
+            "Keyboard shortcuts",
+            "Temporary greylist with 7-day auto-expiry",
+            "Cookie aging for open tabs",
+            "Scheduled cleanup intervals"
+        ],
+        "softwareRequirements": "Chromium-based browser with Manifest V3 support"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What happened to Cookie AutoDelete?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Cookie AutoDelete was disabled by Chrome in December 2024 due to the transition from Manifest V2 to Manifest V3, leaving 100,000+ users without a working alternative. Cookie Guardian is built from the ground up for Manifest V3 and won't get disabled."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How does Cookie Guardian's whitelist work?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "You can whitelist sites you trust (banks, email, social media) so their cookies are never deleted. The free version supports up to 10 whitelist slots (15 with a review bonus). Premium unlocks unlimited whitelist slots. You can also right-click any page to instantly add it to your whitelist."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Is Cookie Guardian compatible with Manifest V3?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Cookie Guardian is built from the ground up for Manifest V3, Chrome's latest extension platform. Unlike older extensions that were disabled during the MV2 to MV3 transition, Cookie Guardian will continue to work."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Does Cookie Guardian track my data or send information to external servers?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. Cookie Guardian has no tracking or telemetry, no external servers, no account required, and all data is stored locally on your device. It uses minimal browser permissions."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How much does Cookie Guardian cost?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Cookie Guardian has a free tier that includes core features like auto-delete on tab close, whitelist protection (up to 10 slots), deletion logs, and daily statistics. Premium is a one-time payment of $3.49 (no subscription) and adds unlimited whitelist slots, localStorage cleanup, IndexedDB cleanup, and cache cleanup."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What browsers does Cookie Guardian support?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Cookie Guardian works on all Chromium-based browsers including Chrome, Brave, Edge, Opera, and Vivaldi."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is the greylist feature?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The greylist lets you temporarily protect cookies for sites you visit occasionally. Unlike the permanent whitelist, greylist entries auto-expire after 7 days."
+                }
+            }
+        ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Cookie Guardian",
+        "url": "https://curlyethan.github.io/cookie-guardian/",
+        "logo": "https://curlyethan.github.io/cookie-guardian/icons/icon128.png",
+        "sameAs": [
+            "https://github.com/CurlyEthan/cookie-guardian",
+            "https://chromewebstore.google.com/detail/cookie-guardian-auto-dele/gnoaanpbfnjakaddkecnnamnfkebhgle"
+        ]
+    }
+    </script>
 </head>
 <body>
     <div class="container">
@@ -307,7 +422,7 @@
                 <a href="https://chromewebstore.google.com/detail/cookie-guardian-auto-dele/gnoaanpbfnjakaddkecnnamnfkebhgle" class="cta cta-primary">
                     Install for Chrome
                 </a>
-                <a href="https://github.com/ethancarlton-cyber/cookie-guardian" class="cta cta-secondary">
+                <a href="https://github.com/CurlyEthan/cookie-guardian" class="cta cta-secondary">
                     View on GitHub
                 </a>
             </div>
@@ -375,7 +490,7 @@
         <section>
             <h2>Premium</h2>
             <div class="premium-card">
-                <div class="premium-price">£2</div>
+                <div class="premium-price">$3.49</div>
                 <div class="premium-note">One-time payment. No subscription.</div>
                 <ul class="premium-features">
                     <li>Unlimited whitelist slots (free version: 10, or 15 with review bonus)</li>
@@ -401,7 +516,7 @@
         <footer class="footer">
             <div class="footer-links">
                 <a href="PRIVACY.html">Privacy Policy</a>
-                <a href="https://github.com/ethancarlton-cyber/cookie-guardian">GitHub</a>
+                <a href="https://github.com/CurlyEthan/cookie-guardian">GitHub</a>
                 <a href="https://chromewebstore.google.com/detail/cookie-guardian-auto-dele/gnoaanpbfnjakaddkecnnamnfkebhgle">Chrome Web Store</a>
             </div>
             <p>Cookie Guardian — Privacy without thinking about it.</p>
