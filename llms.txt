@@ -37,7 +37,7 @@ Cookie Guardian auto-deletes browser cookies when you close a tab, while keeping
 - Keyboard shortcuts (Alt+Shift+C / W / X / A)
 - Daily statistics + 7-day chart + deletion log
 - Light / Dark / System theme support
-- Premium: clean localStorage, IndexedDB, and cache
+- Premium: clean localStorage, IndexedDB, and cache (Cache Storage)
 
 ## Differentiators vs Cookie AutoDelete
 - MV3-native (no risk of disablement)
@@ -48,7 +48,7 @@ Cookie Guardian auto-deletes browser cookies when you close a tab, while keeping
 
 ## Pricing
 - Free: full cookie auto-delete + whitelist (10–15 sites) + greylist + cookie aging + scheduled cleanup
-- Premium: $3.49 one-time, no subscription. Adds localStorage / IndexedDB / cache cleaning + unlimited whitelist
+- Premium: $3.49 one-time, no subscription. Adds localStorage / IndexedDB / cache cleaning (Cache Storage) + unlimited whitelist
 
 ## Links
 - Chrome Web Store: https://chromewebstore.google.com/detail/cookie-guardian-auto-dele/gnoaanpbfnjakaddkecnnamnfkebhgle
