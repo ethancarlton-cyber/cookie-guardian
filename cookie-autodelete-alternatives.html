@@ -7,13 +7,13 @@
     <meta name="description" content="Cookie AutoDelete was disabled by Chrome's Manifest V3 enforcement from late 2024. Here are the 2026 alternatives that actually work, compared on features, pricing, and active maintenance. Updated December 2026.">
     <meta name="keywords" content="cookie autodelete alternative, cookie autodelete replacement, cookie autodelete 2026, manifest v3 cookie extension, cookie auto delete disabled">
     <meta property="og:title" content="Cookie AutoDelete alternatives — 2026 comparison">
-    <meta property="og:description" content="Disabled extension, six options compared. Last updated December 2026.">
+    <meta property="og:description" content="Disabled extension, five replacements compared. Last updated December 2026.">
     <meta property="og:url" content="https://curlyethan.github.io/cookie-guardian/cookie-autodelete-alternatives.html">
     <meta property="og:type" content="article">
     <meta property="og:image" content="https://curlyethan.github.io/cookie-guardian/icons/icon128.png">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Cookie AutoDelete alternatives — 2026 comparison">
-    <meta name="twitter:description" content="Disabled extension, six options compared. Last updated December 2026.">
+    <meta name="twitter:description" content="Disabled extension, five replacements compared. Last updated December 2026.">
     <meta name="twitter:image" content="https://curlyethan.github.io/cookie-guardian/icons/icon128.png">
     <link rel="canonical" href="https://curlyethan.github.io/cookie-guardian/cookie-autodelete-alternatives.html">
     <link rel="icon" type="image/png" href="icons/icon48.png">
@@ -316,7 +316,7 @@
         "@type": "TechArticle",
         "headline": "Cookie AutoDelete is gone — your 2026 alternatives, compared",
         "datePublished": "2026-05-07",
-        "dateModified": "2026-12-01",
+        "dateModified": "PUBLISH_DATE",
         "author": {"@type": "Person", "name": "Ethan Carlton"},
         "publisher": {
             "@type": "Organization",
@@ -377,7 +377,7 @@
                 "name": "How do I migrate my Cookie AutoDelete whitelist to a new extension?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "CAD's whitelist export was a JSON file. Cookie Guardian doesn't yet import that format directly (not in v2.0.6) — for now, copy domains manually from your CAD export into Cookie Guardian's settings. Most users have under 20 whitelisted sites; takes about three minutes."
+                    "text": "CAD's whitelist export was a JSON file. Cookie Guardian doesn't yet import that format directly (planned for v2.1) — for now, copy domains manually from your CAD export into Cookie Guardian's settings. Most users have under 20 whitelisted sites; takes about three minutes."
                 }
             },
             {
@@ -385,7 +385,7 @@
                 "name": "Why does Cookie Guardian charge for premium?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "The free tier is fully functional for cookies. Premium ($3.49 one-time, no subscription) adds localStorage / IndexedDB / cache cleaning and unlimited whitelist slots. The fee covers ongoing maintenance — no servers of our own, no recurring costs, no data collection."
+                    "text": "The free tier is fully functional for cookies. Premium ($3.49 one-time, no subscription) adds localStorage / IndexedDB / cache cleaning and unlimited whitelist slots. The fee covers ongoing maintenance — no servers, no recurring costs, no data collection."
                 }
             }
         ]
@@ -400,8 +400,8 @@
         <main id="main">
         <header class="hero">
             <h1>Cookie AutoDelete is gone — your 2026 alternatives, compared</h1>
-            <p class="hero-subtitle"><strong>TL;DR.</strong> Chrome disabled Cookie AutoDelete from late 2024 as it enforced Manifest V3. Of the alternatives still standing in 2026, <a href="/cookie-guardian/">Cookie Guardian</a> is one purpose-built for MV3 with active maintenance, an alphabetical whitelist, and a one-time-fee free-tier model. Below: the full comparison + a 5-minute migration guide.</p>
-            <p class="updated-stamp"><time datetime="2026-12-01">Last updated: 1 December 2026</time></p>
+            <p class="hero-subtitle"><strong>TL;DR.</strong> Chrome disabled Cookie AutoDelete from late 2024 as it enforced Manifest V3. Of the alternatives still standing in 2026, <a href="/cookie-guardian/">Cookie Guardian</a> is the only one purpose-built for MV3 with active maintenance, an alphabetical whitelist, and a one-time-fee free-tier model. Below: the full comparison + a 5-minute migration guide.</p>
+            <p class="updated-stamp"><time datetime="PUBLISH_DATE">Last updated: PUBLISH_DATE</time></p>
         </header>
 
         <section>
@@ -524,7 +524,7 @@
             <h3 id="cg-deep-clean">Cookie Guardian deep clean (Premium, since 2.0.6)</h3>
             <p>Deep clean is off until you switch it on. It runs when you close a site's last tab, when you press Clean in the popup, and when you confirm Delete All (Clear all in the popup). It never runs at browser startup, on a schedule, when you navigate away, or from the right-click menu or keyboard shortcuts. It cleans the exact site and its www address, not other subdomains. The local storage option also unregisters the site's service workers. The cache option clears Cache Storage (files a site saved for offline use), not the browser's normal cache. Whitelisted and greylisted sites are never deep cleaned, and nothing is deep cleaned while Keep session cookies is on.</p>
             <p>Local storage and IndexedDB data does not come back once deleted. Some sites keep your login, drafts or offline files there. Deep clean needs the browsingData permission. Cookie Guardian asks the browser for it the first time you switch an option on. The browser may grant it without showing a prompt.</p>
-            <p>Automated tests for Cookie Guardian run on Chromium. Some Brave cookie storage areas, such as Brave Containers, cannot be reached by any extension.</p>
+            <p>Automated tests for Cookie Guardian run on Chromium.</p>
         </section>
 
         <section aria-labelledby="cad-detail">
@@ -582,10 +582,10 @@
                 <dd>Yes — it works in any Chromium-based browser that supports Chrome Web Store extensions. Confirmed working on Chrome, Brave, Edge, Opera, and Vivaldi.</dd>
 
                 <dt>How do I migrate my Cookie AutoDelete whitelist to a new extension?</dt>
-                <dd>CAD's whitelist export was a JSON file. Cookie Guardian doesn't yet import that format directly (not in v2.0.6) — for now, copy domains manually from your CAD export into Cookie Guardian's settings. Most users have under 20 whitelisted sites; takes about three minutes.</dd>
+                <dd>CAD's whitelist export was a JSON file. Cookie Guardian doesn't yet import that format directly (planned for v2.1) — for now, copy domains manually from your CAD export into Cookie Guardian's settings. Most users have under 20 whitelisted sites; takes about three minutes.</dd>
 
                 <dt>Why does Cookie Guardian charge for premium?</dt>
-                <dd>The free tier is fully functional for cookies. Premium ($3.49 one-time, no subscription) adds localStorage / IndexedDB / cache cleaning and unlimited whitelist slots. The fee covers ongoing maintenance — no servers of our own, no recurring costs, no data collection.</dd>
+                <dd>The free tier is fully functional for cookies. Premium ($3.49 one-time, no subscription) adds localStorage / IndexedDB / cache cleaning and unlimited whitelist slots. The fee covers ongoing maintenance — no servers, no recurring costs, no data collection.</dd>
             </dl>
         </section>
 
@@ -611,7 +611,7 @@
                 <li><a href="https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/issues/1634">CAD GitHub issue #1634 — MV3 migration request</a> — the open ticket that never shipped.</li>
                 <li>Background: <a href="why-cookie-autodelete-stopped-working.html">why Cookie AutoDelete stopped working, and where its 100,000+ users went</a></li>
                 <li><a href="what-stays-after-you-close-a-tab.html">What stays in Chrome after you close a tab (tested)</a></li>
-                <li><a href="https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/pull/1735">Cookie AutoDelete pull request #1735</a>: where the Next Edition build was announced on 7 October 2026.</li>
+                <li><a href="https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/pull/1735" style="text-decoration: underline;">Cookie AutoDelete pull request #1735</a>: where the Next Edition build was announced on 7 October 2026.</li>
                 <li><a href="https://chromewebstore.google.com/detail/cookie-guardian-auto-dele/gnoaanpbfnjakaddkecnnamnfkebhgle">Cookie Guardian on the Chrome Web Store</a> — live listing, current install / rating numbers.</li>
                 <li><a href="https://chrome-stats.com/d/lpmockibcakojclnfmhchibmdpmollgn">Cookiebro on chrome-stats.com</a> — third-party stats mirror used to verify Cookiebro's user count.</li>
                 <li><a href="https://www.privacyguides.org/en/desktop-browsers/">Privacy Guides — desktop browsers section</a> — vendor-neutral writeup on browser privacy hardening that historically recommended CAD.</li>

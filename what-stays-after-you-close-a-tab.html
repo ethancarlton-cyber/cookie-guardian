@@ -306,13 +306,19 @@
             table.compare th, table.compare td { padding: 8px 8px; }
         }
     </style>
+    <style>
+        main section ul { padding-left: 24px; }
+        table.compare { min-width: 0; }
+        .table-wrap { margin-bottom: 18px; }
+        @media (max-width: 600px) { table.compare th, table.compare td { white-space: normal; overflow-wrap: anywhere; } }
+    </style>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "Article",
         "headline": "What stays in Chrome after you close a tab",
-        "datePublished": "2026-12-01",
-        "dateModified": "2026-12-01",
+        "datePublished": "PUBLISH_DATE",
+        "dateModified": "PUBLISH_DATE",
         "author": {"@type": "Organization", "name": "Cookie Guardian"},
         "image": "https://curlyethan.github.io/cookie-guardian/icons/icon128.png",
         "mainEntityOfPage": "https://curlyethan.github.io/cookie-guardian/what-stays-after-you-close-a-tab.html"
@@ -327,12 +333,12 @@
             <header class="hero">
                 <h1>What stays in Chrome after you close a tab</h1>
                 <p class="hero-subtitle">In our test, closing a tab removed session storage only. Cookies, local storage, IndexedDB, Cache Storage and service workers all stayed. Deleting the cookies did not remove the rest.</p>
-                <p class="updated-stamp"><time datetime="2026-12-01">Tested and updated: 1 December 2026</time>. Written by the maker of Cookie Guardian.</p>
+                <p class="updated-stamp"><time datetime="2026-12-01">Tested: 1 December 2026</time>. <time datetime="PUBLISH_DATE">Updated: PUBLISH_DATE</time>. Written by the maker of Cookie Guardian.</p>
             </header>
             <section>
                 <h2>The test</h2>
                 <p>Chromium 153.0.8010.12, headless, one test site on localhost with the browser kept open. We stored one item of each type, closed the site's only tab, opened it again and looked. Then we deleted the cookies and looked again.</p>
-                <div class="table-wrap" style="overflow-x:auto">
+                <div class="table-wrap" style="overflow-x:auto" tabindex="0" role="region" aria-label="Test results table">
                     <table class="compare">
                         <thead><tr><th scope="col">Data</th><th scope="col">After closing the only tab</th><th scope="col">After deleting cookies only</th></tr></thead>
                         <tbody>

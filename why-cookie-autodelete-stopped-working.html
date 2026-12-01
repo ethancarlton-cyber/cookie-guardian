@@ -282,12 +282,12 @@
         "@type": "TechArticle",
         "headline": "Why Cookie AutoDelete stopped working — and where its 100,000+ users went",
         "datePublished": "2026-05-08",
-        "dateModified": "2026-12-01",
+        "dateModified": "PUBLISH_DATE",
         "author": {"@type": "Person", "name": "Ethan Carlton"},
         "publisher": {"@type": "Organization", "name": "Cookie Guardian", "logo": {"@type": "ImageObject", "url": "https://curlyethan.github.io/cookie-guardian/icons/icon128.png"}},
         "image": "https://curlyethan.github.io/cookie-guardian/icons/icon128.png",
         "mainEntityOfPage": "https://curlyethan.github.io/cookie-guardian/why-cookie-autodelete-stopped-working.html",
-        "wordCount": "2085",
+        "wordCount": "2097",
         "about": {"@type": "Thing", "name": "Manifest V3"},
         "keywords": "Manifest V3, Cookie AutoDelete, browser extensions, MV3 migration, Chrome extensions, MV2 deprecation"
     }
@@ -302,7 +302,7 @@
         <header class="hero" style="padding: 40px 0 20px;">
             <h1>Why Cookie AutoDelete stopped working — and where its 100,000+ users went</h1>
             <p class="hero-subtitle">From late 2024, Cookie AutoDelete users got the same Chrome warning: <em>"This extension is no longer supported."</em> Days later, the icon was gone. Here's what actually happened, why the maintainer didn't migrate it, and what came next.</p>
-            <p class="updated-stamp"><time datetime="2026-12-01">Last updated: 1 December 2026</time></p>
+            <p class="updated-stamp"><time datetime="PUBLISH_DATE">Last updated: PUBLISH_DATE</time></p>
         </header>
 
         <section>
@@ -350,7 +350,7 @@ chrome.webRequest.onBeforeRequest.addListener(
 
             <p>None of these changes individually killed cookie-management extensions. The combination did. CAD's architecture relied on a persistent background page tracking tab state across long sessions — and that pattern simply does not exist in MV3. A migration was a redesign, not a port.</p>
 
-            <p>For Cookie AutoDelete itself, blocking <code>webRequest</code> was not the cause: <a href="https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/blob/HEAD/extension/manifest.json">its manifest</a> does not ask for the <code>webRequest</code> permission. In November 2024 its maintainer wrote that the team "continues to work on rewriting the extension", and in December 2025 that the local copy was "still incomplete".</p>
+            <p>For Cookie AutoDelete itself, blocking <code>webRequest</code> was not the cause: <a href="https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/blob/HEAD/extension/manifest.json">its manifest</a> does not ask for the <code>webRequest</code> permission. In November 2024 its maintainer wrote that the team "continues to work on rewriting the extension" (<a href="https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/issues/1634">issue #1634</a>), and in December 2025 that the local copy was "still incomplete" (<a href="https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/pull/1735">pull request #1735</a>).</p>
 
             <h3>Why this hits cookie tools harder than ad blockers</h3>
             <p>It's worth being precise about why cookie-management extensions specifically struggled with MV3, because the most-cited MV3 casualty narrative is the ad-blocker one. Ad blockers and cookie cleaners look superficially similar — both intercept site behaviour for privacy reasons — but the architectural mismatch with MV3 is different in each case.</p>
@@ -366,7 +366,7 @@ chrome.webRequest.onBeforeRequest.addListener(
                 <li><strong>The MV3 migration was a redesign, not a port.</strong> CAD's persistent-background-page architecture mapped poorly onto service workers. Greylist expiry timers, per-tab cookie tracking, and the "cleanup on tab close" event handler each needed re-thinking, not re-typing. Estimated effort in community discussion was several hundred hours of focused work.</li>
                 <li><strong>No commercial support.</strong> uBlock Origin Lite has Raymond Hill's full-time maintainer attention; AdGuard has a paid team; the password managers are commercial products. CAD was an unpaid project with a small contributor base. Sustaining a multi-month rewrite with no funding, while the MV2 version still <em>worked</em> for a few more years, was a hard ask.</li>
             </ul>
-            <p>The result: as discussed in the project's GitHub issue tracker through 2023 and 2024, the MV3 rewrite was scoped, debated, and ultimately not shipped in time. Existing forks — most notably <code>median-dxz/Cookie-AutoDelete-MV3</code> — published partial MV3 ports but were not on the Chrome Web Store at that point, leaving the official Web Store listing as the casualty when MV2 was disabled.</p>
+            <p>The result: as discussed in the project's GitHub issue tracker through 2023 and 2024, the MV3 rewrite was scoped, debated, and ultimately not shipped in time. Existing forks — most notably <code>median-dxz/Cookie-AutoDelete-MV3</code> — published partial MV3 ports but had not passed through the Chrome Web Store review process at that point, leaving the official Web Store listing as the casualty when MV2 was disabled.</p>
             <div class="callout">
                 <p><strong>The wider pattern.</strong> Of the MV2 extensions disabled in the late-2024 enforcement wave, the survivors broadly fell into two camps: well-funded commercial products and single-purpose extensions whose feature set fit cleanly into <code>declarativeNetRequest</code> rules. Volunteer projects with stateful, event-driven architectures — exactly CAD's shape — were over-represented in the casualties.</p>
             </div>
