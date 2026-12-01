@@ -413,14 +413,15 @@
             "Daily statistics and visual charts",
             "Right-click context menu whitelist",
             "Keyboard shortcuts",
-            "Temporary greylist with 7-day auto-expiry",
+            "Temporary greylist with no auto-expiry",
             "Cookie aging for open tabs",
-            "Scheduled cleanup intervals"
+            "Scheduled cleanup intervals",
+            "Premium deep clean of local storage, IndexedDB and Cache Storage, opt-in and off by default"
         ],
         "softwareRequirements": "Chromium-based browser with Manifest V3 support",
-        "softwareVersion": "2.0.1",
+        "softwareVersion": "2.0.6",
         "datePublished": "2026-04-18",
-        "dateModified": "2026-05-07",
+        "dateModified": "2026-12-01",
         "aggregateRating": {
             "@type": "AggregateRating",
             "ratingValue": "4.34",
@@ -445,7 +446,7 @@
                 "name": "What happened to Cookie AutoDelete?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Cookie AutoDelete was disabled by Chrome in December 2024 due to the transition from Manifest V2 to Manifest V3, leaving 100,000+ users without a working alternative. Cookie Guardian is built from the ground up for Manifest V3 and won't get disabled."
+                    "text": "Cookie AutoDelete was disabled by Chrome between October 2024 and July 2025 due to the transition from Manifest V2 to Manifest V3, leaving 100,000+ users without a working alternative. Cookie Guardian is built from the ground up for Manifest V3 and won't get disabled."
                 }
             },
             {
@@ -469,7 +470,7 @@
                 "name": "Does Cookie Guardian track my data or send information to external servers?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "No. Cookie Guardian has no tracking or telemetry, no external servers, no account required, and all data is stored locally on your device. It uses minimal browser permissions."
+                    "text": "No. Cookie Guardian has no tracking or telemetry, no external servers of our own, no account required for the free version, and all data is stored locally on your device, except the ExtensionPay install date, key and Premium record, which are kept in browser sync storage. ExtensionPay is the only external server it contacts, after you click Upgrade or Restore. It uses minimal browser permissions."
                 }
             },
             {
@@ -493,7 +494,7 @@
                 "name": "What is the greylist feature?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "The greylist lets you temporarily protect cookies for sites you visit occasionally. Unlike the permanent whitelist, greylist entries auto-expire after 7 days."
+                    "text": "The greylist lets you temporarily protect cookies for sites you visit occasionally. Like the permanent whitelist, greylist entries do not auto-expire after 7 days or at any other time. They stay until you remove them."
                 }
             }
         ]
@@ -529,13 +530,16 @@
             <p class="comparison-cta" style="margin-top: 16px; margin-bottom: 24px; font-size: 0.95rem; color: var(--text-muted);">
                 <a href="cookie-autodelete-alternatives.html" style="color: var(--primary); text-decoration: none; border-bottom: 1px dashed rgba(0, 191, 166, 0.4);">Coming from Cookie AutoDelete? See the 2026 comparison →</a>
             </p>
+            <p class="comparison-cta-secondary" style="margin-top: 8px; margin-bottom: 24px; font-size: 0.85rem; color: var(--text-muted);">
+                Background reading: <a href="why-cookie-autodelete-stopped-working.html" style="color: var(--primary);">why CAD broke and where its users went →</a>
+            </p>
 
             <div class="cta-buttons">
                 <a href="https://chromewebstore.google.com/detail/cookie-guardian-auto-dele/gnoaanpbfnjakaddkecnnamnfkebhgle" class="cta cta-primary">
                     Add to Chrome — Free
                 </a>
                 <a href="https://github.com/CurlyEthan/cookie-guardian" class="cta cta-secondary">
-                    Support & source
+                    Support & website source
                 </a>
             </div>
 
@@ -553,7 +557,7 @@
             <div class="feature-grid">
                 <div class="feature-card">
                     <h3>Auto-Delete on Tab Close</h3>
-                    <p>Cookies are automatically removed the moment you close a tab. No manual cleanup needed.</p>
+                    <p>Cookies are automatically removed about 30 seconds after you close a site's last tab, or, with the delay set to 0, the moment you close a tab that is the last one. No manual cleanup needed.</p>
                 </div>
                 <div class="feature-card">
                     <h3>Whitelist Protection</h3>
@@ -561,11 +565,11 @@
                 </div>
                 <div class="feature-card">
                     <h3>Deletion Log</h3>
-                    <p>See exactly which cookies were deleted with timestamps. Full transparency.</p>
+                    <p>See exactly which cookies were deleted on tab close with timestamps, up to the last 100 entries. Full transparency.</p>
                 </div>
                 <div class="feature-card">
                     <h3>Daily Statistics</h3>
-                    <p>Track how many tracking cookies you've blocked with visual charts.</p>
+                    <p>Track how many cookies, tracking cookies included, you've deleted with visual charts.</p>
                 </div>
                 <div class="feature-card">
                     <h3>Right-Click Whitelist</h3>
@@ -577,7 +581,7 @@
                 </div>
                 <div class="feature-card">
                     <h3>Temporary Greylist</h3>
-                    <p>Protect cookies temporarily for sites you visit occasionally. Auto-expires after 7 days.</p>
+                    <p>Protect cookies temporarily for sites you visit occasionally. Never auto-expires, after 7 days or later: a site stays protected until you remove it. No limit.</p>
                 </div>
                 <div class="feature-card">
                     <h3>Cookie Aging</h3>
@@ -593,7 +597,7 @@
         <section>
             <h2>Why Cookie Guardian?</h2>
             <div class="why-content">
-                <p><strong>Cookie AutoDelete was disabled by Chrome in December 2024</strong>, leaving 100,000+ users without a working alternative. Many "replacements" are buggy, abandoned, or don't actually delete cookies.</p>
+                <p><strong>Cookie AutoDelete was disabled by Chrome between October 2024 and July 2025</strong>, leaving 100,000+ users without a working alternative. Many "replacements" are buggy, abandoned, or don't actually delete cookies.</p>
                 <p>Cookie Guardian is <strong>built from the ground up for Manifest V3</strong>. It won't get disabled. It actually works. And it's actively maintained with regular updates.</p>
                 <p>We've fixed the bugs others haven't - cookies reliably delete when tabs close, statistics track correctly across browser restarts, and your whitelist is always respected.</p>
             </div>
@@ -611,9 +615,50 @@
                     <li>Clean cache on tab close</li>
                     <li>Support continued development</li>
                 </ul>
+                <p class="premium-note" style="margin-top: 20px;">Deep clean is off until you switch it on. It runs when you close a site's last tab, when you press Clean in the popup, and when you confirm Delete All (Clear all in the popup). It never runs at browser startup, on a schedule, when you navigate away, or from the right-click menu or keyboard shortcuts. It cleans the exact site and its www address, not other subdomains. The local storage option also unregisters the site's service workers. The cache option clears Cache Storage (files a site saved for offline use), not the browser's normal cache. Whitelisted and greylisted sites are never deep cleaned, and nothing is deep cleaned while Keep session cookies is on.</p>
+                <p class="premium-note" style="margin-bottom: 0;">Local storage and IndexedDB data does not come back once deleted. Some sites keep your login, drafts or offline files there. Deep clean needs the browsingData permission. Cookie Guardian asks the browser for it the first time you switch an option on. The browser may grant it without showing a prompt.</p>
+            </div>
+        </section>
+
+        <section id="stay-logged-in">
+            <h2>Stay logged in while deleting cookies</h2>
+            <div class="why-content">
+                <p>Sites on your whitelist or greylist keep their cookies, so you stay logged in there. For single sign-on, protect the login provider's site too.</p>
+                <p>Cleaning on browser startup is on by default. It deletes the cookies of sites that are on neither list. You can switch it off in Settings.</p>
+                <p>Some sites keep your login in local storage instead of cookies. Deleting cookies does not sign you out of those. See <a href="what-stays-after-you-close-a-tab.html" style="color: var(--primary);">what stays in Chrome after you close a tab</a>.</p>
+            </div>
+        </section>
+
+        <section id="limits">
+            <h2>What it does not do</h2>
+            <div class="why-content">
+                <p>Cookie Guardian is not open source. It does not import Cookie AutoDelete files. Closing a tab cleans the site you closed, not other sites' cookies. Automated tests run on Chromium. Some Brave cookie storage areas, such as Brave Containers, cannot be reached by any extension.</p>
             </div>
         </section>
 
         <section>
             <h2>Privacy First</h2>
             <ul class="privacy-list">
+                <li>No tracking or telemetry</li>
+                <li>No external servers of our own</li>
+                <li>No account required for the free version</li>
+                <li>Cookies, lists, settings and logs stored locally</li>
+                <li>ExtensionPay is contacted only after you click Upgrade or Restore</li>
+                <li>Needs access to cookies on all sites, because that is the job</li>
+            </ul>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-links">
+                <a href="PRIVACY.html">Privacy Policy</a>
+                <a href="cookie-autodelete-alternatives.html">Cookie AutoDelete alternatives</a>
+                <a href="why-cookie-autodelete-stopped-working.html">Why Cookie AutoDelete stopped working</a>
+                <a href="what-stays-after-you-close-a-tab.html">What stays after you close a tab</a>
+                <a href="https://github.com/CurlyEthan/cookie-guardian">GitHub</a>
+                <a href="https://chromewebstore.google.com/detail/cookie-guardian-auto-dele/gnoaanpbfnjakaddkecnnamnfkebhgle">Chrome Web Store</a>
+            </div>
+            <p>Cookie Guardian: Privacy without thinking about it.</p>
+        </footer>
+    </div>
+</body>
+</html>

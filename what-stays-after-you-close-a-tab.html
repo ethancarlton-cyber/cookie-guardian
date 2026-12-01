@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clear local storage when a tab closes in Chrome (tested)</title>
+    <meta name="description" content="What Chrome keeps after you close a tab: cookies, local storage, IndexedDB, Cache Storage and service workers, tested on Chromium 153, and how to clear them.">
+    <meta property="og:title" content="Clear local storage when a tab closes in Chrome (tested)">
+    <meta property="og:description" content="What Chrome keeps after you close a tab, tested, and how to clear it.">
+    <meta property="og:url" content="https://curlyethan.github.io/cookie-guardian/what-stays-after-you-close-a-tab.html">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://curlyethan.github.io/cookie-guardian/icons/icon128.png">
+    <meta name="twitter:card" content="summary">
+    <link rel="canonical" href="https://curlyethan.github.io/cookie-guardian/what-stays-after-you-close-a-tab.html">
+    <link rel="icon" type="image/png" href="icons/icon48.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00BFA6;
+            --primary-hover: #00897B;
+            --accent: #FF9100;
+            --accent-hover: #E67E00;
+            --success: #00E676;
+            --bg-dark: #1A1A2E;
+            --bg-card: #16213e;
+            --text: #e4e4e7;
+            --text-muted: #a1a1aa;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #0f0f23 100%);
+            min-height: 100vh;
+        }
+
+        a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+            outline: 3px solid #FF9100;
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                transform: none !important;
+            }
+        }
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            background: var(--accent);
+            color: #0a0a15;
+            padding: 12px 20px;
+            font-weight: 700;
+            z-index: 999;
+        }
+        .skip-link:focus { left: 12px; top: 12px; }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .top-nav {
+            margin-bottom: 24px;
+            font-size: 0.9em;
+        }
+        .top-nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+        .top-nav a:hover { color: var(--primary); }
+
+        .hero {
+            padding: 40px 0 20px;
+        }
+
+        h1 {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 2.4em;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 18px;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1em;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            line-height: 1.6;
+        }
+
+        .hero-subtitle strong { color: var(--text); }
+        .hero-subtitle a { color: var(--primary); text-decoration: none; }
+        .hero-subtitle a:hover { text-decoration: underline; }
+
+        .updated-stamp {
+            font-size: 0.9em;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+        .updated-stamp time { color: var(--primary); }
+
+        section {
+            margin: 48px 0;
+        }
+
+        h2 {
+            font-size: 1.7em;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h2::before {
+            content: '';
+            width: 4px;
+            height: 26px;
+            background: linear-gradient(to bottom, var(--primary), var(--success));
+            border-radius: 2px;
+        }
+
+        h3 {
+            color: var(--success);
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            margin-top: 24px;
+        }
+
+        p {
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        section p strong { color: var(--text); }
+
+        a { color: var(--primary); }
+
+        /* Comparison table */
+        .table-wrap {
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid rgba(0, 191, 166, 0.15);
+            padding: 4px;
+        }
+
+        table.compare {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88em;
+            min-width: 720px;
+        }
+
+        table.compare th, table.compare td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid rgba(161, 161, 170, 0.12);
+            vertical-align: top;
+        }
+
+        table.compare thead th {
+            color: var(--primary);
+            font-weight: 600;
+            background: rgba(0, 191, 166, 0.06);
+            position: sticky;
+            top: 0;
+        }
+
+        table.compare tbody th {
+            color: var(--text);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        table.compare td {
+            color: var(--text-muted);
+        }
+
+        table.compare tr.highlight {
+            background: rgba(0, 191, 166, 0.04);
+        }
+        table.compare tr.highlight th { color: var(--success); }
+
+        table.compare tr.dead {
+            color: rgba(161, 161, 170, 0.5);
+        }
+        table.compare tr.dead th, table.compare tr.dead td { color: rgba(161, 161, 170, 0.55); }
+
+        .yes { color: var(--success); font-weight: 600; }
+        .no { color: #ef4444; }
+        .partial { color: var(--accent); }
+
+        /* Detail sections */
+        section[aria-labelledby] {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 22px 26px;
+            border-left: 3px solid rgba(0, 191, 166, 0.4);
+            margin: 24px 0;
+        }
+        section[aria-labelledby] h3 { margin-top: 0; }
+
+        section[aria-labelledby="cookie-guardian-detail"] {
+            border-left-color: var(--primary);
+            background: linear-gradient(135deg, rgba(0, 191, 166, 0.06), rgba(74, 222, 128, 0.04));
+        }
+
+        /* FAQ */
+        dl { margin-top: 8px; }
+        dt {
+            color: var(--text);
+            font-weight: 600;
+            font-size: 1.05em;
+            margin-top: 22px;
+            margin-bottom: 6px;
+        }
+        dd {
+            color: var(--text-muted);
+            margin-left: 0;
+            margin-bottom: 8px;
+        }
+
+        /* Migration steps */
+        ol.steps {
+            color: var(--text-muted);
+            padding-left: 22px;
+        }
+        ol.steps li {
+            margin-bottom: 12px;
+            padding-left: 6px;
+        }
+        ol.steps li strong { color: var(--text); }
+
+        /* Sources */
+        ul.sources { list-style: none; padding-left: 0; }
+        ul.sources li {
+            margin-bottom: 10px;
+            color: var(--text-muted);
+            padding-left: 18px;
+            position: relative;
+        }
+        ul.sources li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+        ul.sources a { text-decoration: none; }
+        ul.sources a:hover { text-decoration: underline; }
+
+        /* CTA box */
+        .install-cta {
+            background: linear-gradient(135deg, rgba(0, 191, 166, 0.1), rgba(74, 222, 128, 0.1));
+            border: 1px solid rgba(0, 191, 166, 0.3);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            margin: 36px 0;
+        }
+        .install-cta a {
+            display: inline-block;
+            background: linear-gradient(135deg, #00BFA6, #00897B);
+            color: #0a0a15;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 700;
+            text-decoration: none;
+            margin-top: 10px;
+            box-shadow: 0 6px 20px rgba(0, 191, 166, 0.4);
+        }
+        .install-cta a:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 28px rgba(0, 191, 166, 0.55);
+        }
+
+        .footer {
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(0, 191, 166, 0.2);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9em;
+        }
+        .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 12px; flex-wrap: wrap; }
+        .footer-links a { color: var(--primary); text-decoration: none; }
+        .footer-links a:hover { text-decoration: underline; }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.7em; letter-spacing: -0.5px; }
+            .hero-subtitle { font-size: 1em; }
+            h2 { font-size: 1.35em; }
+            section[aria-labelledby] { padding: 16px 18px; }
+            table.compare { font-size: 0.82em; }
+            table.compare th, table.compare td { padding: 8px 8px; }
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "What stays in Chrome after you close a tab",
+        "datePublished": "2026-12-01",
+        "dateModified": "2026-12-01",
+        "author": {"@type": "Organization", "name": "Cookie Guardian"},
+        "image": "https://curlyethan.github.io/cookie-guardian/icons/icon128.png",
+        "mainEntityOfPage": "https://curlyethan.github.io/cookie-guardian/what-stays-after-you-close-a-tab.html"
+    }
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <div class="container">
+        <nav class="top-nav"><a href="/cookie-guardian/">← Cookie Guardian home</a></nav>
+        <main id="main">
+            <header class="hero">
+                <h1>What stays in Chrome after you close a tab</h1>
+                <p class="hero-subtitle">In our test, closing a tab removed session storage only. Cookies, local storage, IndexedDB, Cache Storage and service workers all stayed. Deleting the cookies did not remove the rest.</p>
+                <p class="updated-stamp"><time datetime="2026-12-01">Tested and updated: 1 December 2026</time>. Written by the maker of Cookie Guardian.</p>
+            </header>
+            <section>
+                <h2>The test</h2>
+                <p>Chromium 153.0.8010.12, headless, one test site on localhost with the browser kept open. We stored one item of each type, closed the site's only tab, opened it again and looked. Then we deleted the cookies and looked again.</p>
+                <div class="table-wrap" style="overflow-x:auto">
+                    <table class="compare">
+                        <thead><tr><th scope="col">Data</th><th scope="col">After closing the only tab</th><th scope="col">After deleting cookies only</th></tr></thead>
+                        <tbody>
+                        <tr><th scope="row">Session cookie and 1-day cookie</th><td>Both still there</td><td>Gone</td></tr>
+                        <tr><th scope="row">Session storage (sessionStorage)</th><td>Gone</td><td>Gone</td></tr>
+                        <tr><th scope="row">Local storage (localStorage)</th><td>Still there</td><td>Still there</td></tr>
+                        <tr><th scope="row">IndexedDB</th><td>Still there</td><td>Still there</td></tr>
+                        <tr><th scope="row">Cache Storage</th><td>Still there</td><td>Still there</td></tr>
+                        <tr><th scope="row">Service worker</th><td>Still registered</td><td>Still registered</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>MDN describes the same difference between sessionStorage and localStorage: <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API">Web Storage API</a>.</p>
+            </section>
+            <section>
+                <h2>Why it matters</h2>
+                <p>Some sites keep your login in local storage or IndexedDB instead of cookies. Deleting cookies does not sign you out of those sites.</p>
+            </section>
+            <section>
+                <h2>Chrome's own setting</h2>
+                <p>Chrome has a setting called "Delete data sites have saved to your device when you close all windows". It works when every window is closed, not per tab. See <a href="https://support.google.com/chrome/answer/14114868?hl=en">Google's help page</a>.</p>
+            </section>
+            <section>
+                <h2>Per tab, with Cookie Guardian deep clean</h2>
+                <p>Cookie Guardian deletes a site's cookies about 30 seconds after you close its last tab by default. From version 2.0.6, Premium ($3.49 one-time) adds deep clean with three options: local storage, IndexedDB and cache. Deep clean is off until you switch it on. It runs when you close a site's last tab, when you press Clean in the popup, and when you confirm Delete All (Clear all in the popup). It never runs at browser startup, on a schedule, when you navigate away, or from the right-click menu or keyboard shortcuts. It cleans the exact site and its www address, not other subdomains. The local storage option also unregisters the site's service workers. The cache option clears Cache Storage (files a site saved for offline use), not the browser's normal cache. Whitelisted and greylisted sites are never deep cleaned, and nothing is deep cleaned while Keep session cookies is on.</p>
+                <p>Deep clean needs the browsingData permission. Cookie Guardian asks the browser for it the first time you switch an option on. The browser may grant it without showing a prompt.</p>
+                <div class="install-cta">
+                    <p style="margin:0; color:var(--text);"><strong>Install Cookie Guardian</strong>: cookie cleaning is free, no account required.</p>
+                    <a href="https://chromewebstore.google.com/detail/cookie-guardian-auto-dele/gnoaanpbfnjakaddkecnnamnfkebhgle">Add to Chrome</a>
+                </div>
+            </section>
+            <section>
+                <h2>What it will not clear</h2>
+                <ul>
+                    <li>Other subdomains of the same site</li>
+                    <li>Site data on tab close while the site is still open in another tab</li>
+                    <li>Whitelisted or greylisted sites</li>
+                    <li>The browser's normal cache</li>
+                    <li>Site data on tab close in incognito windows</li>
+                </ul>
+            </section>
+            <section>
+                <h2>Before you switch it on</h2>
+                <p>Local storage and IndexedDB data does not come back once deleted. Some sites keep your login, drafts or offline files there. Whitelist the sites you want to keep first.</p>
+            </section>
+        </main>
+        <footer class="footer">
+            <div class="footer-links">
+                <a href="/cookie-guardian/">Home</a>
+                <a href="cookie-autodelete-alternatives.html">Cookie AutoDelete alternatives</a>
+                <a href="why-cookie-autodelete-stopped-working.html">Why Cookie AutoDelete stopped working</a>
+                <a href="/cookie-guardian/PRIVACY.html">Privacy Policy</a>
+                <a href="https://chromewebstore.google.com/detail/cookie-guardian-auto-dele/gnoaanpbfnjakaddkecnnamnfkebhgle">Chrome Web Store</a>
+            </div>
+            <p>Cookie Guardian: Privacy without thinking about it.</p>
+        </footer>
+    </div>
+</body>
+</html>

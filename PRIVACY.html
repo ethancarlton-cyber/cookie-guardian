@@ -24,26 +24,33 @@
 <body>
     <div class="container">
         <h1>Privacy Policy</h1>
-        <p class="updated">Last updated: April 2026</p>
+        <p class="updated">Last updated: December 2026</p>
         <h2>Overview</h2>
-        <p>Cookie Guardian is designed with privacy as its core principle. We collect no personal data, have no servers, and all your information stays on your device.</p>
+        <p>Cookie Guardian is designed with privacy as its core principle. We collect no personal data, have no servers of our own, and all your information stays on your device, except as described under Premium Payments.</p>
         <h2>Data Collection</h2>
         <p><strong>We collect nothing.</strong> Cookie Guardian does not:</p>
         <ul>
             <li>Collect personal information</li>
             <li>Track your browsing activity</li>
-            <li>Send data to external servers</li>
+            <li>Send data to external servers, other than ExtensionPay for Premium</li>
             <li>Use analytics or telemetry</li>
-            <li>Require an account or login</li>
+            <li>Require an account or login for the free version</li>
         </ul>
         <h2>Local Storage</h2>
-        <p>Cookie Guardian stores the following data locally on your device (never transmitted):</p>
+        <p>Cookie Guardian stores the following data locally on your device (never transmitted to us):</p>
         <ul>
             <li>Your whitelist of protected domains</li>
             <li>Extension settings and preferences</li>
             <li>Statistics about cookies deleted (counts only)</li>
             <li>Deletion log (last 100 entries, stored locally)</li>
+            <li>Your greylist of protected domains</li>
+            <li>In the deletion log: the site, the cookie name and the time. Deep clean adds one entry for each site it cleans, with the types of data removed.</li>
+            <li>The sites open in your tabs and any pending deletions, so cleanup still works after a browser restart</li>
+            <li>If you switch on cookie aging: cookie names, their sites and when each was first seen</li>
+            <li>Daily counts, milestones, message timing, and review prompt and bonus status</li>
+            <li>Your Premium status</li>
         </ul>
+        <p>Cookie Guardian reads cookies and the addresses of your open tabs on your device to do its job. Cookie values are not stored. The log, lists and records above stay in extension storage until you remove or clear them, reset the settings or uninstall the extension. Reset keeps your Premium status. A settings file that you export contains the data in this local storage, including the deletion log, so treat it as private.</p>
         <h2>Permissions Explained</h2>
         <ul>
             <li><strong>cookies</strong> - To read and delete cookies from websites</li>
@@ -54,13 +61,22 @@
             <li><strong>contextMenus</strong> - For right-click whitelist functionality</li>
             <li><strong>host_permissions</strong> - To access cookies from any website you visit</li>
             <li><strong>browsingData (optional)</strong> - Premium feature to clear localStorage, IndexedDB, and cache</li>
+            <li><strong>notifications also</strong> - To confirm actions and show milestone and other occasional messages</li>
+            <li><strong>script on extensionpay.com</strong> - To learn that a Premium payment has completed. It runs on no other site</li>
         </ul>
+        <h2>Deep Clean (Premium, optional)</h2>
+        <p>From version 2.0.6, Premium can also delete a site's local storage, IndexedDB or Cache Storage. Deep clean is off until you switch it on. It runs when you close a site's last tab, when you press Clean in the popup, and when you confirm Delete All (Clear all in the popup). It never runs at browser startup, on a schedule, when you navigate away, or from the right-click menu or keyboard shortcuts. It cleans the exact site and its www address, not other subdomains. The local storage option also unregisters the site's service workers. The cache option clears Cache Storage (files a site saved for offline use), not the browser's normal cache. Whitelisted and greylisted sites are never deep cleaned, and nothing is deep cleaned while Keep session cookies is on.</p>
+        <p>Local storage and IndexedDB data does not come back once deleted. Some sites keep your login, drafts or offline files there. Deep clean deletes the data without reading its contents, and nothing is copied or sent.</p>
+        <p>Deep clean needs the browsingData permission. Cookie Guardian asks the browser for it the first time you switch an option on. The browser may grant it without showing a prompt. Switching all three options off stops deep clean.</p>
         <h2>Premium Payments</h2>
         <p>Premium purchases are processed by ExtensionPay, a third-party payment processor. We do not store your payment information. ExtensionPay's privacy policy applies to payment transactions.</p>
+        <p>The ExtensionPay library saves an install date in your browser's extension sync storage for every user. If you click Upgrade or Restore, the extension contacts <a href="https://extensionpay.com">ExtensionPay</a> and saves a key that identifies your purchase, and later a Premium record, in the same sync storage. Your browser may sync these to your own browser account. From then on the extension contacts ExtensionPay from time to time, using that key, to check your Premium status. It sends no cookies, browsing activity, lists or settings. Card details are entered on ExtensionPay's payment page and never reach the extension. If you never click Upgrade or Restore, the extension does not contact ExtensionPay.</p>
         <h2>Third Parties</h2>
-        <p>Cookie Guardian does not share any data with third parties because we don't collect any data to share.</p>
+        <p>Cookie Guardian does not share any data with third parties, other than ExtensionPay as described above, because we don't collect any data to share.</p>
         <h2>Open Source</h2>
-        <p>Cookie Guardian is open source. You can review the code yourself at <a href="https://github.com/CurlyEthan/cookie-guardian">GitHub</a>.</p>
+        <p>Cookie Guardian is not open source. You can review the website code yourself at <a href="https://github.com/CurlyEthan/cookie-guardian">GitHub</a>.</p>
+        <h2>This Website</h2>
+        <p>These pages are hosted on GitHub Pages, and some of them load fonts from Google Fonts. Those services may process technical data such as your IP address when you visit.</p>
         <h2>Contact</h2>
         <p>Questions? Open an issue on <a href="https://github.com/CurlyEthan/cookie-guardian/issues">GitHub</a>.</p>
         <a href="index.html" class="back-link">← Back to Cookie Guardian</a>

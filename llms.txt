@@ -3,7 +3,7 @@
 > Chrome extension that automatically deletes cookies when you close a tab. The Manifest V3 replacement for Cookie AutoDelete. Featured by Chrome Web Store.
 
 ## What It Is
-Cookie Guardian auto-deletes browser cookies when you close a tab, while keeping cookies for sites you whitelist. It is the actively-maintained replacement for Cookie AutoDelete (which Chrome disabled in late 2024 when enforcing Manifest V3). Built from scratch for MV3.
+Cookie Guardian auto-deletes browser cookies when you close a tab, while keeping cookies for sites you whitelist. It is the actively-maintained replacement for Cookie AutoDelete (which Chrome disabled from late 2024 when enforcing Manifest V3). Built from scratch for MV3.
 
 ## Key Stats (verified 2026-05-07)
 - 8,247 active users
@@ -22,14 +22,14 @@ Cookie Guardian auto-deletes browser cookies when you close a tab, while keeping
 
 ## Privacy Posture
 - Zero data collection
-- Zero analytics, zero telemetry, zero remote servers
-- All data (whitelist, greylist, settings, statistics) stored locally via chrome.storage.local
-- No external connections except optional ExtensionPay payment processor for premium upgrade
+- Zero analytics, zero telemetry, zero remote servers of our own
+- All data (whitelist, greylist, settings, statistics) stored locally via chrome.storage.local (the ExtensionPay install date, key and Premium record use chrome.storage.sync)
+- No external connections except optional ExtensionPay payment processor for premium upgrade or restore, and the Premium status checks after that
 
 ## Core Features
 - Automatic cookie deletion on tab close
 - Whitelist for sites you trust (10 free, 15 with review bonus, unlimited premium)
-- Greylist for temporary protection (auto-expires after 7 days)
+- Greylist for temporary protection (never auto-expires, after 7 days or later; no limit)
 - Cookie aging — auto-delete cookies older than 1–720 hours
 - Scheduled cleanup at configurable intervals (15 min to 24 hours)
 - Whitelist and greylist display in alphabetical order (since v2.0.1)
@@ -42,8 +42,8 @@ Cookie Guardian auto-deletes browser cookies when you close a tab, while keeping
 ## Differentiators vs Cookie AutoDelete
 - MV3-native (no risk of disablement)
 - Featured by Chrome Web Store
-- Active maintenance (last update May 2026)
-- Cookie aging + scheduled cleanup + greylist (CAD lacked these)
+- Active maintenance (last update December 2026)
+- Cookie aging + scheduled cleanup + greylist that does not expire (CAD lacked the no-expiry part: its greylist lasts until browser restart)
 - One-time $3.49 premium tier vs CAD's all-free model
 
 ## Pricing
@@ -55,3 +55,18 @@ Cookie Guardian auto-deletes browser cookies when you close a tab, while keeping
 - Website: https://curlyethan.github.io/cookie-guardian/
 - Privacy Policy: https://curlyethan.github.io/cookie-guardian/PRIVACY.html
 - Support / Issues: https://github.com/ethancarlton-cyber/cookie-guardian/issues
+
+## Deep Clean (Premium, since 2.0.6)
+- Deep clean is off until you switch it on. It runs when you close a site's last tab, when you press Clean in the popup, and when you confirm Delete All (Clear all in the popup). It never runs at browser startup, on a schedule, when you navigate away, or from the right-click menu or keyboard shortcuts. It cleans the exact site and its www address, not other subdomains. The local storage option also unregisters the site's service workers. The cache option clears Cache Storage (files a site saved for offline use), not the browser's normal cache. Whitelisted and greylisted sites are never deep cleaned, and nothing is deep cleaned while Keep session cookies is on.
+- Local storage and IndexedDB data does not come back once deleted. Some sites keep your login, drafts or offline files there.
+- Deep clean needs the browsingData permission. Cookie Guardian asks the browser for it the first time you switch an option on. The browser may grant it without showing a prompt.
+
+## Not Included
+- Not open source (proprietary)
+- No Cookie AutoDelete file import
+- Closing a tab cleans the site that was closed, not other sites' cookies
+
+## More Pages
+- What stays in Chrome after you close a tab: https://curlyethan.github.io/cookie-guardian/what-stays-after-you-close-a-tab.html
+- Cookie AutoDelete alternatives: https://curlyethan.github.io/cookie-guardian/cookie-autodelete-alternatives.html
+- Why Cookie AutoDelete stopped working: https://curlyethan.github.io/cookie-guardian/why-cookie-autodelete-stopped-working.html

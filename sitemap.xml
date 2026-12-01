@@ -2,25 +2,31 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://curlyethan.github.io/cookie-guardian/</loc>
-    <lastmod>2026-05-08</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://curlyethan.github.io/cookie-guardian/cookie-autodelete-alternatives.html</loc>
-    <lastmod>2026-05-08</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://curlyethan.github.io/cookie-guardian/why-cookie-autodelete-stopped-working.html</loc>
-    <lastmod>2026-05-08</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://curlyethan.github.io/cookie-guardian/PRIVACY.html</loc>
-    <lastmod>2026-04-12</lastmod>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://curlyethan.github.io/cookie-guardian/what-stays-after-you-close-a-tab.html</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
