@@ -7,7 +7,7 @@ Cookie Guardian auto-deletes browser cookies when you close a tab, while keeping
 
 ## Key Stats (verified 2026-05-07)
 - 8,247 active users
-- 53 reviews — average 4.34 stars
+- 53 reviews: average 4.34 stars
 - 106 paying customers (premium tier)
 - Featured badge on Chrome Web Store
 - Free core functionality + $3.49 one-time premium upgrade
@@ -30,7 +30,7 @@ Cookie Guardian auto-deletes browser cookies when you close a tab, while keeping
 - Automatic cookie deletion on tab close
 - Whitelist for sites you trust (10 free, 15 with review bonus, unlimited premium)
 - Greylist for temporary protection (does not auto-expire after 7 days or at any other time)
-- Cookie aging — auto-delete cookies older than 1–720 hours
+- Cookie aging: auto-delete cookies older than 1–720 hours
 - Scheduled cleanup at configurable intervals (15 min to 24 hours)
 - Whitelist and greylist display in alphabetical order (since v2.0.1)
 - Right-click context-menu whitelist
